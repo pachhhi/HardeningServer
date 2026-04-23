@@ -21,13 +21,13 @@ En esta etapa se refuerza la seguridad de acceso local mediante el uso de creden
 
 Posteriormente, se configura el usuario administrativo `pachhh` y se lo incorpora al grupo con privilegios de administración (`sudo`), con el objetivo de evitar el uso directo de la cuenta `root` para tareas operativas cotidianas. Esta práctica mejora la trazabilidad de acciones administrativas y reduce la exposición de cuentas privilegiadas.
 
-![[2.png]]
+![2](./Images/2.png)
 
 #### 2. Instalación y configuración de SSH
 
 A continuación, se instala y habilita el servicio OpenSSH Server para permitir el acceso remoto al sistema de forma controlada.
 
-![[3.png]]
+![3](./Images/3.png)
 
 Una vez instalado el servicio, se verifica su correcto funcionamiento para confirmar que el servidor se encuentre activo y disponible. Esta configuración constituye la base para el acceso remoto seguro y será posteriormente complementada con medidas adicionales de hardening, como la deshabilitación del acceso directo de `root`, el uso de autenticación más segura y la limitación de superficie expuesta.
 
@@ -90,11 +90,11 @@ Con el objetivo de fortalecer el acceso remoto al servidor, se implementa autent
 
 En primer lugar, se genera un par de claves en el equipo cliente desde el cual se administrará el servidor. 
 
-![[4.png]]
+![4](./Images/4.png)
 
 Posteriormente, se establece una conexión desde el host hacia el servidor SSH previamente configurado y se incorpora la clave pública generada al archivo `~/.ssh/authorized_keys` del usuario autorizado.
 
-![[5.png]]
+![5](./Images/5.png)
 
 Una vez validado el funcionamiento de la autenticación por clave pública, se actualiza la configuración del servicio SSH para permitir este mecanismo y deshabilitar la autenticación mediante contraseña:
 
@@ -116,15 +116,15 @@ En primer lugar, se instala el framework necesario para la ejecución de la apli
 
 A continuación, se crea en el directorio personal del usuario un archivo `app.py` con una aplicación básica, suficiente para validar conectividad, exposición del servicio y funcionamiento de la lógica de proxy reverso en etapas posteriores.
 
-![[6.png]]
+![6](./Images/6.png)
 
 Una vez definida la aplicación, se procede a su ejecución manual mediante `python3 app.py`
 
-![[7.png]]
+![7](./Images/7.png)
 
 Esta primera ejecución permite comprobar que la aplicación se inicia correctamente y queda en estado operativo dentro del servidor. Dado que el entorno utilizado no dispone de interfaz gráfica, la validación del acceso a la aplicación se realiza desde el host mediante port forwarding, mecanismo previamente configurado para redirigir el tráfico hacia el servicio interno expuesto por Flask.
 
-![[8.png]]
+![8](./Images/8.png)
 
 Esta etapa establece una base funcional mínima sobre la cual posteriormente se incorporará Nginx como reverse proxy, con el objetivo de desacoplar la exposición externa del servicio de aplicación y centralizar controles adicionales de seguridad, logging y publicación.
 
@@ -142,7 +142,7 @@ En este archivo se establece la configuración del servidor, donde Nginx escucha
 
 La configuración aplicada es la siguiente:
 
-![[9.png]]
+![9](./Images/9.png)
 
 Esta configuración permite:
 
@@ -159,7 +159,7 @@ Esta configuración permite limitar la cantidad de solicitudes por dirección IP
 
 Una vez aplicada la configuración, se valida la sintaxis:
 
-![[10.png]]
+![10](./Images/10.png)
 
 Se recarga el servicio para aplicar los cambios
 
@@ -218,11 +218,11 @@ Contexto:
 
 Para empezar vamos a crear un archivo llamado `myapp` con la extension `service` dentro del directorio `/etc/systemd/system/`, este archivo va a ser nuestro launcher automatico de la aplicacion, para no tener que levantar manualmente, dentro de dicho archivo aplicamos la siguiente configuracion
 
-![[11.png]]
+![11](./Images/11.png)
 
 Posteriormente agregamos la configuracion de `gunicorn.conf.py` dentro del mismo directorio
 
-![[12.png]]
+![12](./Images/12.png)
 
 Por motivos de seguridad vamos a mover la aplicacion a `/var/www/myapp` y vamos a asignarle los permisos necesarios a `www-data`  
 
@@ -231,11 +231,11 @@ Por motivos de seguridad vamos a mover la aplicacion a `/var/www/myapp` y vamos 
 
 Vamos a ejecutar de nuevo el administrador del sistema para poder aplicar cambios
 
-![[13.png]]
+![13](./Images/13.png)
 
 Consultamos el estado de la app una vez levantado
 
-![[14.png]]
+![14](./Images/14.png)
 
 RECURSOS: (https://documentation.suse.com/smart/systems-management/html/systemd-setting-up-service/index.html)
 
