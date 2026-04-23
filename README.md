@@ -17,7 +17,7 @@ Cliente → Nginx (80/443) → Gunicorn (127.0.0.1:8000) → Aplicación Flask
 
 En esta etapa se refuerza la seguridad de acceso local mediante el uso de credenciales robustas. Se establece una contraseña segura para el usuario `root`, utilizando un gestor de contraseñas como 1Password para generar credenciales de alta entropía. 
 
-![[1.png]]
+![1](./Images/1.png)
 
 Posteriormente, se configura el usuario administrativo `pachhh` y se lo incorpora al grupo con privilegios de administración (`sudo`), con el objetivo de evitar el uso directo de la cuenta `root` para tareas operativas cotidianas. Esta práctica mejora la trazabilidad de acciones administrativas y reduce la exposición de cuentas privilegiadas.
 
