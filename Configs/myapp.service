@@ -1,0 +1,22 @@
+[Unit]
+Description=Gunicorn - Hardening Ubuntu Server
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+NoNewPrivileges=true
+WorkingDirectory=/var/www/myapp
+
+Environment="PATH=/var/www/myapp/venv/bin"
+Environment="TMPDIR=/run/myapp"
+
+RuntimeDirectory=myapp
+RuntimeDirectoryMode=0750
+
+ExecStart=/var/www/myapp/venv/bin/gunicorn -c /var/www/myapp/gunicorn.conf.py app:app
+
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
